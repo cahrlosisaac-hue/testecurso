@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P.I Inovação — Área de Membros</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050505;
+    --green: #7DFF00;
+    --green-dim: #5DC000;
+    --green-glow: rgba(125,255,0,0.15);
+    --green-glow-sm: rgba(125,255,0,0.08);
+    --white: #FFFFFF;
+    --gray-900: #0D0D0D;
+    --gray-800: #141414;
+    --gray-700: #1C1C1C;
+    --gray-600: #252525;
+    --gray-500: #333333;
+    --gray-400: #555555;
+    --gray-300: #888888;
+    --gray-200: #AAAAAA;
+    --gray-100: #CCCCCC;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ─── SCREENS ─── */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+  #screen-player.active { display: flex; flex-direction: column; }
+
+  /* ─── LOGIN ─── */
+  #screen-login {
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: var(--black);
+    overflow: hidden;
+  }
+
+  .login-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(125,255,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125,255,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .login-orb {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(125,255,0,0.07) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .login-box {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 400px;
+    padding: 24px;
+  }
+
+  .login-logo {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .login-logo .wordmark {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: -0.5px;
+    color: var(--white);
+  }
+
+  .login-logo .wordmark span {
+    color: var(--green);
+  }
+
+  .login-logo .tagline {
+    font-size: 12px;
+    color: var(--gray-300);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+  }
+
+  .login-card {
+    background: var(--gray-800);
+    border: 1px solid var(--gray-600);
+    border-radius: 16px;
+    padding: 36px;
+  }
+
+  .login-card h2 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--white);
+  }
+
+  .login-card p {
+    font-size: 13px;
+    color: var(--gray-300);
+    margin-bottom: 28px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray-200);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+  }
+
+  .form-group input {
+    width: 100%;
+    background: var(--gray-700);
+    border: 1px solid var(--gray-500);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--white);
+    font-size: 14px;
+    font-family: var(--font-body);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-group input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px var(--green-glow-sm);
+  }
+
+  .form-group input::placeholder {
+    color: var(--gray-400);
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    border-radius: 8px;
+    padding: 13px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--font-display);
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+    margin-top: 8px;
+  }
+
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-primary:active { transform: scale(0.99); }
+
+  .login-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--gray-400);
+  }
+
+  .login-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+  }
+
+  .login-link {
+    font-size: 12px;
+    color: var(--gray-300);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    padding: 0;
+    transition: color 0.15s;
+    text-decoration: none;
+  }
+
+  .login-link:hover { color: var(--green); }
+
+  .login-link.green {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .login-link.green:hover { opacity: 0.8; }
+
+  .login-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .login-divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--gray-600);
+  }
+
+  .login-divider span {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--gray-500);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .btn-secondary {
+    width: 100%;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--gray-500);
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font-display);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    margin-top: 0;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gray-300);
+    background: var(--gray-700);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--gray-300);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    padding: 0;
+    margin-bottom: 20px;
+    transition: color 0.15s;
+  }
+
+  .back-link:hover { color: var(--white); }
+
+  .back-link svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .info-box {
+    background: rgba(125,255,0,0.06);
+    border: 1px solid rgba(125,255,0,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--gray-200);
+    font-family: var(--font-mono);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  /* ─── HEADER ─── */
+  .app-header {
+    background: rgba(5,5,5,0.92);
+    border-bottom: 1px solid var(--gray-700);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 32px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+    cursor: pointer;
+  }
+
+  .header-logo span { color: var(--green); }
+
+  .header-nav {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--gray-200);
+    font-size: 13px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    color: var(--white);
+    background: var(--gray-700);
+  }
+
+  .nav-btn.active {
+    color: var(--green);
+  }
+
+  .header-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--black);
+    font-family: var(--font-display);
+    cursor: pointer;
+  }
+
+  .logout-btn {
+    background: none;
+    border: 1px solid var(--gray-600);
+    color: var(--gray-300);
+    font-size: 12px;
+    font-family: var(--font-body);
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .logout-btn:hover {
+    border-color: var(--gray-400);
+    color: var(--white);
+  }
+
+  /* ─── PAGE CONTENT ─── */
+  .page-content {
+    flex: 1;
+    padding: 40px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* ─── DASHBOARD ─── */
+  .welcome-block {
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--gray-700);
+  }
+
+  .welcome-eyebrow {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--green);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .welcome-title {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    color: var(--white);
+    margin-bottom: 12px;
+    word-break: break-word;
+  }
+
+  .welcome-sub {
+    font-size: 15px;
+    color: var(--gray-200);
+    max-width: 540px;
+    line-height: 1.6;
+  }
+
+  .progress-section {
+    margin-top: 24px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .progress-label span:first-child {
+    font-size: 13px;
+    color: var(--gray-200);
+    font-weight: 500;
+  }
+
+  .progress-label span:last-child {
+    font-size: 13px;
+    font-family: var(--font-mono);
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  .progress-bar-bg {
+    height: 4px;
+    background: var(--gray-700);
+    border-radius: 2px;
+    overflow: hidden;
+    max-width: 400px;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 2px;
+    transition: width 1s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .stat-card {
+    background: var(--gray-800);
+    border: 1px solid var(--gray-700);
+    border-radius: 12px;
+    padding: 20px 22px;
+    transition: border-color 0.2s;
+  }
+
+  .stat-card:hover { border-color: var(--gray-500); }
+
+  .stat-label {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--gray-300);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--white);
+  }
+
+  .stat-value.green { color: var(--green); }
+
+  /* ─── COURSE CARD ─── */
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 20px;
+    letter-spacing: -0.3px;
+  }
+
+  .course-hero {
+    background: var(--gray-800);
+    border: 1px solid var(--gray-700);
+    border-radius: 16px;
+    padding: 28px 32px;
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+
+  .course-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--green);
+  }
+
+  .course-hero:hover { border-color: var(--gray-500); }
+
+  .course-badge {
+    background: var(--green);
+    color: var(--black);
+    font-size: 10px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .course-info { flex: 1; }
+
+  .course-info h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  .course-info p {
+    font-size: 14px;
+    color: var(--gray-200);
+    line-height: 1.65;
+    max-width: 560px;
+  }
+
+  .course-meta {
+    display: flex;
+    gap: 20px;
+    margin-top: 16px;
+  }
+
+  .course-meta span {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--gray-300);
+  }
+
+  .course-meta span strong {
+    color: var(--gray-100);
+  }
+
+  .btn-enter-course {
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--font-display);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+    margin-top: 4px;
+  }
+
+  .btn-enter-course:hover { opacity: 0.88; }
+
+  /* ─── MODULES & LESSONS ─── */
+  .module-block { margin-bottom: 40px; }
+
+  .module-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .module-number {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--green);
+    background: var(--green-glow);
+    border: 1px solid rgba(125,255,0,0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+
+  .module-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .lesson-card {
+    background: var(--gray-800);
+    border: 1px solid var(--gray-700);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+    position: relative;
+  }
+
+  .lesson-card:hover {
+    border-color: rgba(125,255,0,0.4);
+    transform: translateY(-2px);
+  }
+
+  .lesson-thumbnail {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--gray-700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .thumb-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0D0D0D 0%, #1a2a0d 100%);
+  }
+
+  .thumb-play {
+    position: relative;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s;
+  }
+
+  .lesson-card:hover .thumb-play { transform: scale(1.1); }
+
+  .thumb-play svg {
+    width: 14px;
+    height: 14px;
+    fill: var(--black);
+    margin-left: 2px;
+  }
+
+  .thumb-num {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--gray-300);
+    background: rgba(5,5,5,0.8);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .lesson-info {
+    padding: 14px 16px;
+  }
+
+  .lesson-info h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.3;
+    font-family: var(--font-display);
+  }
+
+  .lesson-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .lesson-duration {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--gray-400);
+  }
+
+  .lesson-status {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .status-done {
+    background: rgba(125,255,0,0.1);
+    color: var(--green);
+    border: 1px solid rgba(125,255,0,0.2);
+  }
+
+  .status-new {
+    background: var(--gray-700);
+    color: var(--gray-300);
+    border: 1px solid var(--gray-600);
+  }
+
+  .status-current {
+    background: rgba(255,255,255,0.06);
+    color: var(--white);
+    border: 1px solid var(--gray-500);
+  }
+
+  /* ─── PLAYER ─── */
+  #screen-player .page-content {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .player-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    min-height: calc(100vh - 60px);
+    align-items: start;
+  }
+
+  .player-main {
+    padding: 28px 32px;
+    min-width: 0;
+  }
+
+  .player-sidebar {
+    border-left: 1px solid var(--gray-700);
+    background: var(--gray-900);
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    position: sticky;
+    top: 60px;
+  }
+
+  .sidebar-header {
+    padding: 20px 20px 12px;
+    border-bottom: 1px solid var(--gray-700);
+    position: sticky;
+    top: 0;
+    background: var(--gray-900);
+    z-index: 1;
+  }
+
+  .sidebar-header h3 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+
+  .sidebar-header p {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--gray-400);
+  }
+
+  .sidebar-module-title {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--green);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 20px 6px;
+  }
+
+  .sidebar-lesson {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .sidebar-lesson:hover { background: var(--gray-800); }
+
+  .sidebar-lesson.active {
+    background: rgba(125,255,0,0.06);
+    border-left: 2px solid var(--green);
+    padding-left: 18px;
+  }
+
+  .sidebar-thumb {
+    width: 80px;
+    min-width: 80px;
+    aspect-ratio: 16/9;
+    background: var(--gray-700);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sidebar-thumb .mini-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0D0D0D 0%, #1a2a0d 100%);
+  }
+
+  .sidebar-thumb .mini-play {
+    position: relative;
+    z-index: 1;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-lesson.active .sidebar-thumb .mini-play {
+    background: var(--green);
+  }
+
+  .sidebar-thumb .mini-play svg {
+    width: 8px;
+    height: 8px;
+    fill: var(--black);
+    margin-left: 1px;
+  }
+
+  .sidebar-thumb .done-check {
+    position: absolute;
+    inset: 0;
+    background: rgba(125,255,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .sidebar-thumb .done-check svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--green);
+    fill: none;
+    stroke-width: 2.5;
+  }
+
+  .sidebar-lesson-info { flex: 1; min-width: 0; }
+
+  .sidebar-lesson-info h4 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    font-family: var(--font-display);
+    line-height: 1.3;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sidebar-lesson.active .sidebar-lesson-info h4 { color: var(--green); }
+
+  .sidebar-lesson-info span {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--gray-400);
+  }
+
+  .player-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    color: var(--gray-300);
+    font-size: 13px;
+    font-family: var(--font-body);
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 20px;
+    transition: color 0.15s;
+  }
+
+  .player-back:hover { color: var(--white); }
+
+  .player-back svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .player-video-wrap {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid var(--gray-700);
+  }
+
+  .player-video-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .player-video-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--gray-400);
+  }
+
+  .placeholder-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--gray-800);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .placeholder-icon svg {
+    width: 26px;
+    height: 26px;
+    fill: var(--green);
+    margin-left: 3px;
+  }
+
+  .player-meta {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+
+  .player-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.3px;
+    line-height: 1.25;
+  }
+
+  .player-nav-btns {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .btn-nav {
+    background: var(--gray-800);
+    border: 1px solid var(--gray-600);
+    color: var(--white);
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-display);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn-nav:hover {
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .btn-nav.next {
+    background: var(--green);
+    color: var(--black);
+    border-color: var(--green);
+  }
+
+  .btn-nav.next:hover { opacity: 0.88; }
+
+  .player-desc {
+    font-size: 14px;
+    color: var(--gray-200);
+    line-height: 1.7;
+    padding: 18px 20px;
+    background: var(--gray-800);
+    border: 1px solid var(--gray-700);
+    border-radius: 10px;
+  }
+
+  @media (max-width: 900px) {
+    .player-layout {
+      grid-template-columns: 1fr;
+    }
+    .player-sidebar {
+      height: auto;
+      position: relative;
+      top: 0;
+      border-left: none;
+      border-top: 1px solid var(--gray-700);
+    }
+    .player-main { padding: 20px 16px; }
+  }
+
+  /* ─── ABOUT ─── */
+  .about-hero {
+    margin-bottom: 40px;
+  }
+
+  .about-hero .tag {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--green);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .about-hero h2 {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .about-blocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .about-block {
+    background: var(--gray-800);
+    border: 1px solid var(--gray-700);
+    border-radius: 14px;
+    padding: 28px;
+  }
+
+  .about-block p {
+    font-size: 15px;
+    color: var(--gray-100);
+    line-height: 1.7;
+  }
+
+  .about-block .block-label {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--green);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  /* ─── SUPPORT ─── */
+  .support-wrap {
+    max-width: 620px;
+  }
+
+  .support-wrap .tag {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--green);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .support-wrap h2 {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .support-wrap > p {
+    color: var(--gray-200);
+    font-size: 14px;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .support-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .support-form textarea {
+    width: 100%;
+    background: var(--gray-800);
+    border: 1px solid var(--gray-600);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--white);
+    font-size: 14px;
+    font-family: var(--font-body);
+    outline: none;
+    resize: vertical;
+    min-height: 120px;
+    transition: border-color 0.2s;
+  }
+
+  .support-form textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px var(--green-glow-sm);
+  }
+
+  .support-form textarea::placeholder { color: var(--gray-400); }
+
+  .btn-submit {
+    width: fit-content;
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    border-radius: 8px;
+    padding: 13px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--font-display);
+    cursor: pointer;
+    transition: opacity 0.15s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-submit:hover { opacity: 0.88; }
+
+  .success-msg {
+    display: none;
+    padding: 14px 18px;
+    background: rgba(125,255,0,0.08);
+    border: 1px solid rgba(125,255,0,0.25);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--green);
+    font-family: var(--font-mono);
+  }
+
+  /* ─── WHATSAPP ─── */
+  .whatsapp-card {
+    background: var(--gray-800);
+    border: 1px solid var(--gray-700);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .wa-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .wa-icon svg {
+    width: 26px;
+    height: 26px;
+    fill: #fff;
+  }
+
+  .wa-text {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .wa-text h3 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+
+  .wa-text p {
+    font-size: 12px;
+    color: var(--gray-300);
+    margin: 0;
+    font-family: var(--font-mono);
+  }
+
+  .btn-whatsapp {
+    background: #25D366;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--font-display);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: opacity 0.15s, transform 0.1s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .btn-whatsapp:hover { opacity: 0.88; }
+  .btn-whatsapp:active { transform: scale(0.98); }
+
+  .btn-whatsapp svg {
+    width: 15px;
+    height: 15px;
+    fill: #fff;
+  }
+
+  .support-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .support-divider span {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--gray-400);
+    white-space: nowrap;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--gray-700);
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--gray-800);
+    border: 1px solid var(--gray-600);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--white);
+    z-index: 9999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    font-family: var(--font-body);
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gray-600); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gray-500); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .lessons-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    .app-header { padding: 0 16px; }
+    .page-content { padding: 24px 16px; }
+    .welcome-title { font-size: 24px; letter-spacing: -0.5px; }
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+    .about-blocks { grid-template-columns: 1fr; }
+    .player-meta { flex-direction: column; gap: 16px; }
+    .course-hero { flex-direction: column; gap: 16px; }
+    .course-info h3 { font-size: 18px; }
+    .btn-enter-course { width: 100%; text-align: center; }
+    .whatsapp-card { padding: 16px; }
+  }
+
+  @media (max-width: 560px) {
+    .welcome-title { font-size: 22px; }
+    .lessons-grid { grid-template-columns: 1fr; }
+    .header-nav { gap: 0; }
+    .stats-row { grid-template-columns: 1fr; }
+    .nav-btn { padding: 7px 10px; font-size: 12px; }
+    .whatsapp-card { flex-direction: column; align-items: flex-start; }
+    .btn-whatsapp { width: 100%; justify-content: center; }
+    .about-hero h2 { font-size: 28px; }
+    .support-wrap h2 { font-size: 24px; }
+    .player-nav-btns { flex-direction: column; width: 100%; }
+    .btn-nav { text-align: center; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .screen.active .welcome-block,
+  .screen.active .stats-row,
+  .screen.active .section-title,
+  .screen.active .module-block,
+  .screen.active .course-hero,
+  .screen.active .about-hero,
+  .screen.active .about-blocks,
+  .screen.active .support-wrap,
+  .screen.active .player-back,
+  .screen.active .player-video-wrap,
+  .screen.active .player-meta,
+  .screen.active .player-desc {
+    animation: fadeUp 0.4s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .screen.active .stats-row { animation-delay: 0.05s; }
+  .screen.active .section-title { animation-delay: 0.08s; }
+  .screen.active .module-block:nth-child(1) { animation-delay: 0.1s; }
+  .screen.active .module-block:nth-child(2) { animation-delay: 0.15s; }
+  .screen.active .player-video-wrap { animation-delay: 0.04s; }
+  .screen.active .player-meta { animation-delay: 0.08s; }
+  .screen.active .player-desc { animation-delay: 0.12s; }
+</style>
+</head>
+<body>
+
+<!-- ───────────────────────────── LOGIN ───────────────────────────── -->
+<div id="screen-login" class="screen active">
+  <div class="login-grid-bg"></div>
+  <div class="login-orb"></div>
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="wordmark">P.I <span>Inovação</span></div>
+      <div class="tagline">Inovação que gera oportunidades.</div>
+    </div>
+    <div class="login-card">
+      <h2>Área de Membros</h2>
+      <p>Acesse sua plataforma de capacitação profissional.</p>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="seu@email.com" />
+      </div>
+      <div class="form-group" style="margin-bottom:4px;">
+        <label>Senha</label>
+        <input type="password" id="login-pass" placeholder="••••••••" />
+      </div>
+      <div style="text-align:right; margin-bottom:16px;">
+        <button class="login-link" onclick="goForgot()">Esqueci a senha</button>
+      </div>
+      <button class="btn-primary" onclick="doLogin()">Entrar na Plataforma</button>
+      <div class="login-divider">
+        <div class="login-divider-line"></div>
+        <span>ou</span>
+        <div class="login-divider-line"></div>
+      </div>
+      <button class="btn-secondary" onclick="goRegister()">Criar uma conta</button>
+    </div>
+    <p class="login-footer">Plataforma P.I Inovação © 2025 · Angola</p>
+  </div>
+</div>
+
+<!-- ───────────────────────────── ESQUECI SENHA ───────────────────────────── -->
+<div id="screen-forgot" class="screen">
+  <div class="login-grid-bg"></div>
+  <div class="login-orb"></div>
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="wordmark">P.I <span>Inovação</span></div>
+      <div class="tagline">Inovação que gera oportunidades.</div>
+    </div>
+    <div class="login-card">
+      <button class="back-link" onclick="goLogin()">
+        <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg>
+        Voltar ao login
+      </button>
+      <h2>Recuperar Senha</h2>
+      <p>Insira o seu email e enviaremos um link para redefinir a sua senha.</p>
+      <div class="info-box">
+        ✉ Verifique também a sua pasta de spam caso não receba o email em alguns minutos.
+      </div>
+      <div class="form-group">
+        <label>Email cadastrado</label>
+        <input type="email" id="forgot-email" placeholder="seu@email.com" />
+      </div>
+      <button class="btn-primary" onclick="doForgot()">Enviar Link de Recuperação</button>
+    </div>
+    <p class="login-footer">Plataforma P.I Inovação © 2025 · Angola</p>
+  </div>
+</div>
+
+<!-- ───────────────────────────── CRIAR CONTA ───────────────────────────── -->
+<div id="screen-register" class="screen">
+  <div class="login-grid-bg"></div>
+  <div class="login-orb"></div>
+  <div class="login-box" style="max-width:440px;">
+    <div class="login-logo">
+      <div class="wordmark">P.I <span>Inovação</span></div>
+      <div class="tagline">Inovação que gera oportunidades.</div>
+    </div>
+    <div class="login-card">
+      <button class="back-link" onclick="goLogin()">
+        <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg>
+        Voltar ao login
+      </button>
+      <h2>Criar Conta</h2>
+      <p>Preencha os dados abaixo para aceder à plataforma.</p>
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input type="text" id="reg-name" placeholder="Seu nome completo" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="seu@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="reg-pass" placeholder="Mínimo 8 caracteres" />
+      </div>
+      <div class="form-group">
+        <label>Confirmar Senha</label>
+        <input type="password" id="reg-pass2" placeholder="Repita a senha" />
+      </div>
+      <button class="btn-primary" onclick="doRegister()">Criar Minha Conta</button>
+      <div style="text-align:center; margin-top:16px;">
+        <span style="font-size:12px; color:var(--gray-400);">Já tem conta? </span>
+        <button class="login-link green" onclick="goLogin()">Fazer login</button>
+      </div>
+    </div>
+    <p class="login-footer">Plataforma P.I Inovação © 2025 · Angola</p>
+  </div>
+</div>
+
+<!-- ───────────────────────────── DASHBOARD ───────────────────────────── -->
+<div id="screen-dashboard" class="screen">
+  <header class="app-header">
+    <div class="header-logo" onclick="goDashboard()">P.I <span>Inovação</span></div>
+    <nav class="header-nav">
+      <button class="nav-btn active" onclick="goDashboard()" id="nav-inicio">Início</button>
+      <button class="nav-btn" onclick="goCourses()" id="nav-cursos">Meus Cursos</button>
+      <button class="nav-btn" onclick="goAbout()" id="nav-sobre">Sobre</button>
+      <button class="nav-btn" onclick="goSupport()" id="nav-suporte">Suporte</button>
+    </nav>
+    <div class="header-user">
+      <div class="user-avatar">AL</div>
+      <button class="logout-btn" onclick="doLogout()">Sair</button>
+    </div>
+  </header>
+
+  <div class="page-content" id="main-content">
+    <!-- content injected by JS -->
+  </div>
+</div>
+
+<!-- ───────────────────────────── PLAYER ───────────────────────────── -->
+<div id="screen-player" class="screen">
+  <header class="app-header">
+    <div class="header-logo" onclick="goDashboard()">P.I <span>Inovação</span></div>
+    <nav class="header-nav">
+      <button class="nav-btn" onclick="goDashboard()" id="nav-inicio-p">Início</button>
+      <button class="nav-btn" onclick="goCourses()" id="nav-cursos-p">Meus Cursos</button>
+    </nav>
+    <div class="header-user">
+      <div class="user-avatar">AL</div>
+      <button class="logout-btn" onclick="doLogout()">Sair</button>
+    </div>
+  </header>
+  <div id="player-content"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ───
+const lessons = [
+  {
+    id: 1, module: 1, modTitle: "Introdução",
+    title: "Criando conta no Facebook Ads",
+    desc: "Nesta aula de abertura, apresentamos a metodologia completa do curso, os fundamentos do Facebook Ads e como vamos estruturar seu aprendizado ao longo dos módulos. Você vai entender o contexto do mercado angolano e as oportunidades reais que existem.",
+    duration: "12:40", status: "done", yt: "pOFyub_O3_M"
+  },
+  {
+    id: 2, module: 1, modTitle: "Introdução",
+    title: "Parte 2",
+    desc: "Análise do mercado digital angolano, como o Facebook Ads se posiciona e por que o financiamento inteligente é a chave para escalar campanhas de forma sustentável. Entenda o cenário atual e as melhores práticas locais.",
+    duration: "18:22", status: "done", yt: "mnatOob2zo8"
+  },
+  {
+    id: 3, module: 1, modTitle: "Introdução",
+    title: "Faturação e pagamentos",
+    desc: "Configuração completa do Meta Business Manager, estrutura de conta, permissões e boas práticas de organização. Aprenda a configurar corretamente antes de investir qualquer kwanza.",
+    duration: "22:15", status: "current", yt: "6-SEgd7bpeg"
+  },
+  {
+    id: 4, module: 2, modTitle: "Estratégias de Financiamento",
+    title: "Métodos de Pagamento Disponíveis",
+    desc: "Mapeamento completo dos métodos de pagamento aceitos pelo Facebook Ads para o mercado angolano. Cartões virtuais, transferências internacionais e soluções alternativas legais.",
+    duration: "25:00", status: "new", yt: ""
+  },
+  {
+    id: 5, module: 2, modTitle: "Estratégias de Financiamento",
+    title: "Cartões Virtuais Internacionais",
+    desc: "Como obter e usar cartões virtuais internacionais para financiar suas campanhas. Passo a passo completo, desde a criação até o primeiro investimento aprovado.",
+    duration: "31:10", status: "new", yt: ""
+  },
+  {
+    id: 6, module: 2, modTitle: "Estratégias de Financiamento",
+    title: "Estratégia de Orçamento Progressivo",
+    desc: "Como começar com orçamentos baixos e escalar progressivamente sem acionar sistemas de proteção do Facebook. A arte do escalonamento inteligente para o contexto angolano.",
+    duration: "28:45", status: "new", yt: ""
+  },
+  {
+    id: 7, module: 3, modTitle: "Campanhas na Prática",
+    title: "Criando a Sua Primeira Campanha",
+    desc: "Passo a passo completo para criar sua primeira campanha no Facebook Ads do zero. Escolha de objetivo, público, posicionamento e criativo. Tudo explicado de forma prática e adaptada à realidade angolana.",
+    duration: "35:20", status: "new", yt: ""
+  },
+  {
+    id: 8, module: 3, modTitle: "Campanhas na Prática",
+    title: "Segmentação de Público Avançada",
+    desc: "Aprenda a criar públicos personalizados, lookalike e de retargeting para maximizar o retorno das suas campanhas. Técnicas avançadas de segmentação aplicadas ao mercado angolano.",
+    duration: "29:55", status: "new", yt: ""
+  },
+  {
+    id: 9, module: 3, modTitle: "Campanhas na Prática",
+    title: "Criativos que Convertem",
+    desc: "Como criar imagens, vídeos e copys que captam a atenção e geram conversões reais. Estrutura de criativo vencedor, testes A/B e como escalar os anúncios que funcionam.",
+    duration: "41:00", status: "new", yt: ""
+  },
+  {
+    id: 10, module: 3, modTitle: "Campanhas na Prática",
+    title: "Análise de Métricas e Escalada",
+    desc: "Como interpretar os dados do Gerenciador de Anúncios, identificar campanhas lucrativas e escalar o investimento de forma segura. CPM, CPC, ROAS e as métricas que realmente importam.",
+    duration: "38:15", status: "new", yt: ""
+  },
+];
+
+let currentLesson = null;
+let currentPage = 'dashboard';
+
+// ─── NAVIGATION ───
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  void el.offsetWidth;
+}
+
+function setNavActive(navId) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById(navId);
+  if (el) el.classList.add('active');
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value;
+  const pass = document.getElementById('login-pass').value;
+  if (!email || !pass) {
+    showToast('Preencha email e senha.');
+    return;
+  }
+  currentPage = 'dashboard';
+  showScreen('screen-dashboard');
+  renderDashboard();
+  setTimeout(() => {
+    const fill = document.getElementById('progress-fill');
+    if (fill) fill.style.width = '37%';
+  }, 300);
+}
+
+function doLogout() {
+  showScreen('screen-login');
+  document.getElementById('login-email').value = '';
+  document.getElementById('login-pass').value = '';
+  showToast('Sessão encerrada.');
+}
+
+function goDashboard() {
+  currentPage = 'dashboard';
+  showScreen('screen-dashboard');
+  renderDashboard();
+  setNavActive('nav-inicio');
+  setTimeout(() => {
+    const fill = document.getElementById('progress-fill');
+    if (fill) fill.style.width = '37%';
+  }, 300);
+}
+
+function goCourses() {
+  currentPage = 'courses';
+  showScreen('screen-dashboard');
+  renderCourses();
+  setNavActive('nav-cursos');
+}
+
+function goAbout() {
+  currentPage = 'about';
+  showScreen('screen-dashboard');
+  renderAbout();
+  setNavActive('nav-sobre');
+}
+
+function goSupport() {
+  currentPage = 'support';
+  showScreen('screen-dashboard');
+  renderSupport();
+  setNavActive('nav-suporte');
+}
+
+function openLesson(id) {
+  currentLesson = lessons.find(l => l.id === id);
+  if (!currentLesson) return;
+  showScreen('screen-player');
+  renderPlayer();
+}
+
+// ─── RENDER: DASHBOARD ───
+function renderDashboard() {
+  const done = lessons.filter(l => l.status === 'done').length;
+  const pct = Math.round((done / lessons.length) * 100);
+  const content = document.getElementById('main-content');
+  content.innerHTML = `
+    <div class="welcome-block">
+      <div class="welcome-eyebrow">// Plataforma P.I Inovação</div>
+      <h1 class="welcome-title">Bem-vindo ao treinamento Método Ads</h1>
+      <p class="welcome-sub">Capacitação profissional e soluções digitais para o mercado angolano. Continue de onde parou.</p>
+      <div class="progress-section">
+        <div class="progress-label">
+          <span>Progresso no curso</span>
+          <span>${pct}% concluído</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Aulas Concluídas</div>
+        <div class="stat-value green">${done}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total de Aulas</div>
+        <div class="stat-value">${lessons.length}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Progresso</div>
+        <div class="stat-value">${pct}<span style="font-size:16px;color:var(--gray-300)">%</span></div>
+      </div>
+    </div>
+
+    <div class="section-title">Curso Principal</div>
+    <div class="course-hero" onclick="goCourses()">
+      <div>
+        <span class="course-badge">ATIVO</span>
+        <div class="course-info">
+          <h3>Financiamento Inteligente para Facebook Ads</h3>
+          <p>Métodos legais e acessíveis para financiar campanhas no Facebook Ads, ampliando as opções disponíveis para profissionais e empresas em Angola.</p>
+          <div class="course-meta">
+            <span><strong>10</strong> aulas</span>
+            <span><strong>3</strong> módulos</span>
+            <span><strong>~5h</strong> de conteúdo</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn-enter-course" onclick="event.stopPropagation();goCourses()">Ver Aulas →</button>
+    </div>
+  `;
+}
+
+// ─── RENDER: COURSES ───
+function renderCourses() {
+  const modules = [...new Set(lessons.map(l => l.module))];
+  let html = `
+    <div class="welcome-block" style="padding-bottom:24px; margin-bottom:28px;">
+      <div class="welcome-eyebrow">// Método ADS</div>
+      <h2 class="welcome-title" style="font-size:28px;">Financiamento Inteligente para Facebook Ads</h2>
+      <p class="welcome-sub" style="font-size:13px;">Nosso primeiro treinamento ensina métodos legais e acessíveis para financiar campanhas no Facebook Ads, ampliando as opções disponíveis para profissionais e empresas em Angola.</p>
+    </div>
+  `;
+
+  modules.forEach(mod => {
+    const modLessons = lessons.filter(l => l.module === mod);
+    const modTitle = modLessons[0].modTitle;
+    html += `
+      <div class="module-block">
+        <div class="module-header">
+          <span class="module-number">MÓDULO ${mod}</span>
+          <span class="module-title">${modTitle}</span>
+        </div>
+        <div class="lessons-grid">
+          ${modLessons.map(l => lessonCard(l)).join('')}
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById('main-content').innerHTML = html;
+}
+
+function lessonCard(l) {
+  const statusMap = { done: ['status-done', 'Concluída'], new: ['status-new', 'Nova'], current: ['status-current', 'Em curso'] };
+  const [cls, label] = statusMap[l.status] || statusMap.new;
+  return `
+    <div class="lesson-card" onclick="openLesson(${l.id})">
+      <div class="lesson-thumbnail">
+        <div class="thumb-gradient"></div>
+        <div class="thumb-play">
+          <svg viewBox="0 0 16 16"><polygon points="4,2 14,8 4,14"/></svg>
+        </div>
+        <span class="thumb-num">${l.duration}</span>
+      </div>
+      <div class="lesson-info">
+        <h4>${l.title}</h4>
+        <div class="lesson-footer">
+          <span class="lesson-duration">${l.duration}</span>
+          <span class="lesson-status ${cls}">${label}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ─── RENDER: PLAYER ───
+function renderPlayer() {
+  const l = currentLesson;
+  const idx = lessons.findIndex(x => x.id === l.id);
+  const prev = idx > 0 ? lessons[idx - 1] : null;
+  const next = idx < lessons.length - 1 ? lessons[idx + 1] : null;
+
+  const videoBlock = l.yt
+    ? `<iframe src="https://www.youtube.com/embed/${l.yt}?rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`
+    : `<div class="player-video-placeholder">
+        <div class="placeholder-icon"><svg viewBox="0 0 16 16"><polygon points="4,2 14,8 4,14"/></svg></div>
+        <span style="font-size:14px;font-family:var(--font-mono);color:var(--gray-300)">Vídeo em breve</span>
+        <span style="font-size:12px;color:var(--gray-500)">Adicione o ID do YouTube não listado</span>
+      </div>`;
+
+  // Build sidebar grouped by module
+  const modules = [...new Set(lessons.map(x => x.module))];
+  let sidebarHTML = '';
+  modules.forEach(mod => {
+    const modLessons = lessons.filter(x => x.module === mod);
+    sidebarHTML += `<div class="sidebar-module-title">Módulo ${mod} — ${modLessons[0].modTitle}</div>`;
+    modLessons.forEach(sl => {
+      const isActive = sl.id === l.id;
+      const isDone = sl.status === 'done';
+      const thumbInner = isDone
+        ? `<div class="mini-gradient"></div><div class="done-check"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></div>`
+        : `<div class="mini-gradient"></div><div class="mini-play"><svg viewBox="0 0 16 16"><polygon points="4,2 14,8 4,14"/></svg></div>`;
+      sidebarHTML += `
+        <div class="sidebar-lesson${isActive ? ' active' : ''}" onclick="openLesson(${sl.id})">
+          <div class="sidebar-thumb">${thumbInner}</div>
+          <div class="sidebar-lesson-info">
+            <h4>${sl.title}</h4>
+            <span>${sl.duration}</span>
+          </div>
+        </div>`;
+    });
+  });
+
+  document.getElementById('player-content').innerHTML = `
+    <div class="player-layout">
+      <div class="player-main">
+        <button class="player-back" onclick="goCourses()">
+          <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg>
+          Voltar às aulas
+        </button>
+        <div class="player-video-wrap">${videoBlock}</div>
+        <div class="player-meta">
+          <h2 class="player-title">Aula ${l.id} — ${l.title}</h2>
+          <div class="player-nav-btns">
+            ${prev ? `<button class="btn-nav" onclick="openLesson(${prev.id})">← Anterior</button>` : ''}
+            ${next ? `<button class="btn-nav next" onclick="openLesson(${next.id})">Próxima →</button>` : `<span style="font-size:12px;font-family:var(--font-mono);color:var(--green);padding:10px 0;">✓ Última aula</span>`}
+          </div>
+        </div>
+        <div class="player-desc">${l.desc}</div>
+      </div>
+      <div class="player-sidebar">
+        <div class="sidebar-header">
+          <h3>Conteúdo do Curso</h3>
+          <p>${lessons.length} aulas · ${lessons.filter(x=>x.status==='done').length} concluídas</p>
+        </div>
+        ${sidebarHTML}
+      </div>
+    </div>
+  `;
+}
+
+// ─── RENDER: ABOUT ───
+function renderAbout() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="about-hero">
+      <div class="tag">// Sobre Nós</div>
+      <h2>Quem Somos</h2>
+    </div>
+    <div class="about-blocks">
+      <div class="about-block">
+        <span class="block-label">Missão</span>
+        <p>P.I Inovação é uma empresa angolana focada em inovação digital, capacitação profissional e soluções para o mercado online.</p>
+      </div>
+      <div class="about-block">
+        <span class="block-label">Visão</span>
+        <p>Nosso objetivo é ajudar empreendedores, gestores de tráfego e empresas a utilizarem ferramentas digitais de forma mais eficiente, prática e acessível.</p>
+      </div>
+      <div class="about-block" style="grid-column:1/-1;">
+        <span class="block-label">O que fazemos</span>
+        <p>Desenvolvemos treinamentos práticos e orientados a resultados para o contexto angolano. Nossos cursos combinam teoria sólida com aplicação real, ajudando profissionais e empresas a crescerem no ambiente digital de forma sustentável e inteligente.</p>
+      </div>
+    </div>
+  `;
+}
+
+// ─── RENDER: SUPPORT ───
+function renderSupport() {
+  const waNumber = '244935654826';
+  document.getElementById('main-content').innerHTML = `
+    <div class="support-wrap">
+      <div class="tag">// Suporte</div>
+      <h2>Como podemos ajudar?</h2>
+      <p>Fale diretamente com nossa equipe pelo WhatsApp ou envie uma mensagem pelo formulário abaixo.</p>
+
+      <div class="whatsapp-card">
+        <div class="wa-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </div>
+        <div class="wa-text">
+          <h3>Suporte via WhatsApp</h3>
+          <p>Resposta rápida · +244 935 654 826</p>
+        </div>
+        <a class="btn-whatsapp" href="https://wa.me/${waNumber}?text=Olá!%20Preciso%20de%20suporte%20com%20o%20curso%20Método%20ADS." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+
+      <div class="support-divider">
+        <div class="divider-line"></div>
+        <span>ou envie uma mensagem</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="support-form">
+        <div class="form-group"><label>Nome</label><input type="text" id="s-name" placeholder="Seu nome completo" /></div>
+        <div class="form-group"><label>Email</label><input type="email" id="s-email" placeholder="seu@email.com" /></div>
+        <div class="form-group"><label>Mensagem</label><textarea id="s-msg" placeholder="Descreva sua dúvida ou problema..."></textarea></div>
+        <div id="support-success" class="success-msg">✓ Solicitação enviada! Nossa equipe entrará em contacto em breve.</div>
+        <button class="btn-submit" onclick="submitSupport()">Enviar Solicitação</button>
+      </div>
+    </div>
+  `;
+}
+
+function submitSupport() {
+  const name = document.getElementById('s-name').value;
+  const email = document.getElementById('s-email').value;
+  const msg = document.getElementById('s-msg').value;
+  if (!name || !email || !msg) { showToast('Preencha todos os campos.'); return; }
+  document.getElementById('support-success').style.display = 'block';
+  document.getElementById('s-name').value = '';
+  document.getElementById('s-email').value = '';
+  document.getElementById('s-msg').value = '';
+  showToast('Mensagem enviada com sucesso!');
+}
+
+// ─── TOAST ───
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ─── ENTER KEY LOGIN ───
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('screen-login').classList.contains('active')) {
+    doLogin();
+  }
+});
+</script>
+</body>
+</html>
